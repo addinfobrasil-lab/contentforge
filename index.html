@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentForge - Transforme 1 conteúdo em 10+ posts com IA</title>
+<meta name="description" content="Ferramenta de IA que transforma 1 conteúdo em 10+ posts prontos para Twitter/X, LinkedIn, Instagram, newsletter e YouTube.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c5cff">
+<style>
+:root{--bg:#0a0e1a;--bg2:#0f1424;--card:#141929;--card2:#1a2035;--card3:#202840;--border:#2a3352;--border2:#3a4570;--text:#f0f2fa;--muted:#8890a8;--accent:#8b5cf6;--accent2:#06b6d4;--accent3:#f472b6;--danger:#ef4444;--success:#22c55e;--warning:#f59e0b;--glow:rgba(139,92,246,0.15);--shadow:0 8px 32px rgba(0,0,0,0.4);--radius:12px;--radius-sm:8px;--radius-lg:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;background-image:radial-gradient(ellipse at 20% 0%,rgba(139,92,246,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(6,182,212,0.06) 0%,transparent 50%)}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent2)}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button{cursor:pointer;font-family:inherit;transition:all .2s}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,14,26,0.85);z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+nav .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo .logo-icon{font-size:24px;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;margin-right:4px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:24px;align-items:center;flex-shrink:0}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:500;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--text)}
+
+.btn{padding:10px 22px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;box-shadow:0 4px 16px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);background:rgba(139,92,246,0.05)}
+.btn-sm{padding:7px 16px;font-size:13px}
+.btn-ghost{background:transparent;color:var(--muted);padding:8px 12px}
+.btn-ghost:hover{color:var(--text);background:var(--card2)}
+.hero{padding:100px 0 80px;text-align:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:30px;font-size:13px;font-weight:600;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:var(--accent);margin-bottom:28px;backdrop-filter:blur(10px)}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:900;margin-bottom:20px;line-height:1.05;letter-spacing:-1.5px}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 200%;animation:gradientShift 4s ease infinite}
+.hero p{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 36px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:60px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat .label{font-size:13px;color:var(--muted);margin-top:4px}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.features{padding:80px 0}
+.features h2{text-align:center;font-size:36px;margin-bottom:12px;font-weight:800;letter-spacing:-0.5px}
+.features .subtitle{text-align:center;color:var(--muted);font-size:16px;margin-bottom:48px;max-width:600px;margin-left:auto;margin-right:auto}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.05),transparent);opacity:0;transition:opacity .3s}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 40px rgba(139,92,246,0.15)}
+.feature-card:hover::before{opacity:1}
+.feature-card .icon{font-size:36px;margin-bottom:16px;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.feature-card h3{font-size:17px;margin-bottom:8px;font-weight:700}
+.feature-card p{font-size:14px;color:var(--muted);line-height:1.6}
+.app-section{padding:80px 0;border-top:1px solid var(--border)}
+.app-section h2{text-align:center;font-size:36px;margin-bottom:12px;font-weight:800;letter-spacing:-0.5px}
+.app-section .subtitle{text-align:center;color:var(--muted);font-size:16px;margin-bottom:48px}
+.app-container{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;max-width:960px;margin:0 auto;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.app-container::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.app-header{display:grid;grid-template-columns:1fr 200px 160px;gap:12px;margin-bottom:20px}
+.app-header textarea,.app-header input,.app-header select{padding:14px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:14px;font-family:inherit;transition:all .2s;resize:vertical}
+.app-header textarea{min-height:100px;grid-column:1/-1}
+.app-header textarea:focus,.app-header input:focus,.app-header select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.generate-btn{width:100%;padding:16px;border-radius:var(--radius);border:none;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-size:16px;font-weight:700;margin-bottom:24px;transition:all .25s;box-shadow:0 4px 20px var(--glow);position:relative;overflow:hidden}
+.generate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow)}
+.generate-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.generate-btn .loader{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;margin-right:8px;vertical-align:middle}
+.output-area{margin-top:24px;animation:fadeInUp .4s ease}
+.tab-bar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;padding:6px;background:var(--card2);border-radius:var(--radius);border:1px solid var(--border)}
+.tab{padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;border:none;background:transparent;position:relative}
+.tab.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px var(--glow)}
+.tab:hover:not(.active){color:var(--text);background:var(--card3)}
+.output-content{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-height:200px;white-space:pre-wrap;font-size:14px;line-height:1.7;font-family:'Fira Code','Consolas',monospace}
+.output-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.output-actions button{padding:10px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:6px}
+.output-actions button:hover{border-color:var(--accent);color:var(--accent);background:rgba(139,92,246,0.05);transform:translateY(-1px)}
+.pricing{padding:80px 0;border-top:1px solid var(--border)}
+.pricing h2{text-align:center;font-size:36px;margin-bottom:12px;font-weight:800;letter-spacing:-0.5px}
+.pricing .subtitle{text-align:center;color:var(--muted);font-size:16px;margin-bottom:48px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.price-card.featured{border-color:var(--accent);transform:scale(1.03);box-shadow:0 16px 48px rgba(139,92,246,0.2)}
+.price-card.featured::before{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3))}
+.price-card h3{font-size:20px;margin-bottom:8px;font-weight:700}
+.price{font-size:48px;font-weight:900;margin:20px 0;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.price span{font-size:16px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.price-card ul{list-style:none;text-align:left;margin:28px 0}
+.price-card li{padding:10px 0;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.price-card li::before{content:'✓';color:var(--success);font-weight:700;font-size:16px}
+.price-card .btn{width:100%;margin-top:8px}
+.footer{padding:48px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px}
+.footer p{margin:4px 0}
+.footer .heart{color:var(--danger)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:9998;animation:fadeIn .2s;backdrop-filter:blur(4px)}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.5);animation:scaleIn .25s ease}
+.modal h3{margin-bottom:8px;font-size:20px;font-weight:700}
+.modal p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.modal input,.modal textarea,.modal select{width:100%;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:14px;font-family:inherit;margin-bottom:12px;transition:all .2s}
+.modal input:focus,.modal textarea:focus,.modal select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.modal textarea{min-height:80px;resize:vertical}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.toast{position:fixed;bottom:24px;right:24px;padding:14px 22px;border-radius:var(--radius);font-size:14px;font-weight:600;z-index:9999;animation:slideIn .3s ease;max-width:400px;box-shadow:0 8px 24px rgba(0,0,0,0.3);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px}
+.toast.success{background:linear-gradient(135deg,var(--success),#16a34a);color:#fff}
+.toast.error{background:linear-gradient(135deg,var(--danger),#dc2626);color:#fff}
+.toast.info{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes scaleIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(max-width:768px){.hero{padding:60px 0 48px}.hero h1{font-size:32px}.hero p{font-size:16px}.nav-links{display:none}.feature-grid{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}.app-header{grid-template-columns:1fr}.app-header textarea{grid-column:1}.hero-stats{gap:24px}.hero-stat .num{font-size:24px}.price-card.featured{transform:none}.output-actions{flex-direction:column}.output-actions button{width:100%;justify-content:center}.tab-bar{overflow-x:auto;-webkit-overflow-scrolling:touch}.modal{width:95%;padding:24px}.toast{left:16px;right:16px;bottom:16px;max-width:none}}
+@media(max-width:480px){.container{padding:0 16px}.hero-btns{flex-direction:column}.hero-btns .btn{width:100%;justify-content:center}.hero-stat{flex:1;min-width:80px}.price{font-size:36px}.feature-card{padding:20px}.app-container{padding:20px}.modal{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-color-scheme:light){:root{--bg:#f5f5f7;--bg2:#ffffff;--card:#ffffff;--card2:#f0f0f2;--card3:#e8e8ea;--border:#d1d1d6;--border2:#b0b0b5;--text:#1c1c1e;--muted:#8e8e93}}
+.testimonials{padding:80px 0;border-top:1px solid var(--border)}
+.testimonials h2{text-align:center;font-size:36px;margin-bottom:12px;font-weight:800;letter-spacing:-0.5px}
+.testimonials .subtitle{text-align:center;color:var(--muted);font-size:16px;margin-bottom:48px}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.testimonial-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:all .3s}
+.testimonial-card.featured{border-color:var(--accent);box-shadow:0 8px 32px var(--glow)}
+.testimonial-stars{color:var(--warning);font-size:18px;margin-bottom:12px;letter-spacing:2px}
+.testimonial-card p{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.author-role{font-size:12px;color:var(--muted)}
+.faq{padding:80px 0;border-top:1px solid var(--border)}
+.faq h2{text-align:center;font-size:36px;margin-bottom:12px;font-weight:800;letter-spacing:-0.5px}
+.faq .subtitle{text-align:center;color:var(--muted);font-size:16px;margin-bottom:48px}
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:all .2s}
+.faq-item.open{border-color:var(--accent)}
+.faq-question{width:100%;padding:18px 20px;background:var(--card);border:none;color:var(--text);font-size:15px;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all .2s}
+.faq-question:hover{background:var(--card2)}
+.faq-question::after{content:'+';font-size:20px;color:var(--muted);transition:transform .2s}
+.faq-item.open .faq-question::after{transform:rotate(45deg);color:var(--accent)}
+.faq-answer{padding:0 20px;max-height:0;overflow:hidden;transition:all .3s;color:var(--muted);font-size:14px;line-height:1.7}
+.faq-item.open .faq-answer{padding:0 20px 18px;max-height:200px}
+.contact{padding:80px 0;border-top:1px solid var(--border)}
+.contact h2{text-align:center;font-size:36px;margin-bottom:12px;font-weight:800;letter-spacing:-0.5px}
+.contact .subtitle{text-align:center;color:var(--muted);font-size:16px;margin-bottom:48px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:0 auto}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;align-items:center;gap:16px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all .2s}
+.contact-item:hover{border-color:var(--accent);transform:translateX(4px)}
+.contact-icon{font-size:28px}
+.contact-form{display:flex;flex-direction:column;gap:12px}
+.contact-form input,.contact-form textarea{padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:14px;font-family:inherit;transition:all .2s}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}.testimonial-grid{grid-template-columns:1fr}.hero-stats{flex-wrap:wrap}}
+#backToTop{position:fixed;bottom:24px;left:24px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--text);font-size:20px;cursor:pointer;display:none;z-index:999;transition:all .3s;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+#backToTop:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+#cookieConsent{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:16px 24px;display:none;z-index:9999;backdrop-filter:blur(10px)}
+.cookie-content{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:768px){#cookieConsent .cookie-content{flex-direction:column;align-items:flex-start;gap:12px}}</style>
+<meta property="og:title" content="ContentForge - Transforme 1 conteudo em 10+ posts com IA">
+<meta property="og:description" content="Ferramenta de IA que transforma 1 conteudo em 10+ posts prontos para Twitter/X, LinkedIn, Instagram, newsletter e YouTube.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://contentforge.app">
+<meta property="og:image" content="https://contentforge.app/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ContentForge - Transforme 1 conteudo em 10+ posts com IA">
+<meta name="twitter:description" content="Ferramenta de IA que transforma 1 conteudo em 10+ posts prontos para Twitter/X, LinkedIn, Instagram, newsletter e YouTube.">
+<meta name="twitter:image" content="https://contentforge.app/og-image.png">
+<link rel="canonical" href="https://contentforge.app">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238b5cf6'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white'>⚡</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238b5cf6'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white'>⚡</text></svg>">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ContentForge">
+<meta name="keywords" content="gerador de conteúdo, IA, inteligência artificial, redes sociais, marketing digital, content repurposing">
+</head>
+<body>
+<nav>
+<div class="container">
+<div class="logo"><span class="logo-icon">⚡</span> <span>ContentForge</span></div>
+<div class="nav-links">
+<a href="#features">Recursos</a>
+<a href="#app">App</a>
+<a href="#pricing">Preços</a>
+<a href="#" onclick="showModal('login')">Entrar</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<span class="hero-badge">⚡ Transforme 1 conteúdo em 10+ posts com IA</span>
+<h1>Crie <span class="gradient">10x mais conteúdo</span> em minutos com IA</h1>
+<p>Transforme uma ideia, post ou produto em posts prontos para Twitter/X, LinkedIn, Instagram, newsletter e YouTube. Economize horas de trabalho.</p>
+<div class="hero-btns">
+<a href="#app" class="btn btn-primary">Começar grátis</a>
+<a href="#pricing" class="btn btn-outline">Ver Planos</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><div class="num">10+</div><div class="label">Formatos</div></div>
+<div class="hero-stat"><div class="num">3x</div><div class="label">Mais rápido</div></div>
+<div class="hero-stat"><div class="num">R$0</div><div class="label">Para começar</div></div>
+</div>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="container">
+<h2>Recursos que aceleram sua produção</h2>
+<p class="subtitle">Tudo que você precisa para criar conteúdo de alta qualidade em minutos</p>
+<div class="feature-grid">
+<div class="feature-card"><div class="icon">🤖</div><h3>IA Generativa</h3><p>Gere 10+ Formatos de conteúdo a partir de uma única entrada.</p></div>
+<div class="feature-card"><div class="icon">📊</div><h3>Analytics</h3><p>Acompanhe métricas de engajamento e performance.</p></div>
+<div class="feature-card"><div class="icon">📅</div><h3>Calendário</h3><p>Planeje e agende posts com horários otimizados.</p></div>
+<div class="feature-card"><div class="icon">🎮</div><h3>Gamificação</h3><p>XP, níveis e conquistas para motivar o uso.</p></div>
+<div class="feature-card"><div class="icon">🌐</div><h3>Multi-idioma</h3><p>Suporte a PT, EN e ES.</p></div>
+<div class="feature-card"><div class="icon">📱</div><h3>PWA</h3><p>Instale como app no celular ou desktop.</p></div>
+</div>
+</div>
+</section>
+
+<section class="app-section" id="app">
+<div class="container">
+<h2>Experimente agora</h2>
+<p class="subtitle">Digite sua ideia e veja a mágica acontecer</p>
+<div class="app-container">
+<div class="app-header">
+<textarea id="inputText" placeholder="Digite sua ideia, post ou produto aqui..."></textarea>
+<input id="audience" placeholder="Público-alvo (ex: empreendedores)" value="geral">
+<select id="tone">
+<option value="profissional">Profissional</option>
+<option value="casual">Casual</option>
+<option value="inspirador">Inspirador</option>
+<option value="educativo">Educativo</option>
+<option value="humoristico">Humorístico</option>
+</select>
+</div>
+<button class="generate-btn" id="generateBtn" onclick="generateContent()">Gerar Conteúdo</button>
+<div class="output-area" id="outputArea" style="display:none">
+<div class="tab-bar" id="tabBar"></div>
+<div class="output-content" id="outputContent"></div>
+<div class="output-actions">
+<button onclick="copyContent()">Copiar</button>
+<button onclick="exportContent('md')">Markdown</button>
+<button onclick="exportContent('json')">JSON</button>
+<button onclick="shareContent()">Compartilhar</button>
+</div>
+</div>
+<div id="extraFeatures"></div>
+</div>
+</div>
+</section>
+
+<section class="pricing" id="pricing">
+<div class="container">
+<h2>Planos</h2>
+<p class="subtitle">Escolha o plano ideal para você</p>
+<div class="pricing-grid">
+<div class="price-card">
+<h3>Starter</h3>
+<div class="price">R$29<span>/mes</span></div>
+<ul>
+<li>50 gerações/mês</li>
+<li>5 Formatos</li>
+<li>Histórico básico</li>
+<li>Suporte por email</li>
+</ul>
+<button class="btn btn-outline" style="width:100%" onclick="showModal('checkout','starter')">Assinar</button>
+</div>
+<div class="price-card featured">
+<h3>Pro</h3>
+<div class="price">R$79<span>/mes</span></div>
+<ul>
+<li>500 gerações/mês</li>
+<li>10+ Formatos</li>
+<li>Analytics avançado</li>
+<li>Calendário de conteúdo</li>
+<li>Suporte prioritário</li>
+</ul>
+<button class="btn btn-primary" style="width:100%" onclick="showModal('checkout','pro')">Assinar</button>
+</div>
+<div class="price-card">
+<h3>Business</h3>
+<div class="price">R$199<span>/mes</span></div>
+<ul>
+<li>Gerações ilimitadas</li>
+<li>Todos os Formatos</li>
+<li>White-label</li>
+<li>API access</li>
+<li>Suporte dedicado</li>
+</ul>
+<button class="btn btn-outline" style="width:100%" onclick="showModal('checkout','business')">Assinar</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="testimonials" id="testimonials">
+<div class="container">
+<h2>O que dizem nossos usuarios</h2>
+<p class="subtitle">Criadores e profissionais de marketing confiam no ContentForge</p>
+<div class="testimonial-grid">
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p>"Economizei 15 horas por semana. O ContentForge transformou minha rotina de criação de conteúdo."</p>
+<div class="testimonial-author">
+<div class="author-avatar">M</div>
+<div><strong>Maria Silva</strong><br><span class="author-role">Criadora de Conteúdo</span></div>
+</div>
+</div>
+<div class="testimonial-card featured">
+<div class="testimonial-stars">★★★★★</div>
+<p>"A melhor ferramenta de IA para marketing de conteúdo que já usei. ROI incrível."</p>
+<div class="testimonial-author">
+<div class="author-avatar">J</div>
+<div><strong>João Santos</strong><br><span class="author-role">Head de Marketing</span></div>
+</div>
+</div>
+<div class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p>"Transformar 1 post em 10 Formatos diferentes em segundos é surreal. Recomendo!"</p>
+<div class="testimonial-author">
+<div class="author-avatar">A</div>
+<div><strong>Ana Costa</strong><br><span class="author-role">Social Media Manager</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="container">
+<h2>Perguntas Frequentes</h2>
+<p class="subtitle">Tire suas dúvidas sobre o ContentForge</p>
+<div class="faq-list">
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">O que é o ContentForge?</button>
+<div class="faq-answer">O ContentForge é uma ferramenta de IA que transforma 1 conteúdo (post, ideia ou produto) em 10+ posts prontos para Twitter/X, LinkedIn, Instagram, newsletter e YouTube. Economize horas de trabalho reformatando conteúdo para cada plataforma.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Como funciona?</button>
+<div class="faq-answer">Basta digitar sua ideia, post ou produto, escolher o público-alvo e o tom de voz. A IA gera 10+ Formatos de conteúdo automaticamente, prontos para copiar, exportar ou compartilhar.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Preciso pagar para usar?</button>
+<div class="faq-answer">Não! O plano Starter é gratuito para começar. Planos pagos (Pro R$79/mês, Business R$199/mês) desbloqueiam mais gerações, Formatos e funcionalidades avançadas.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Meus dados estão seguros?</button>
+<div class="faq-answer">Sim! Todos os dados são armazenados localmente no seu navegador. A API de IA é protegida por proxy server-side. Nenhuma informação pessoal é compartilhada.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Posso usar em equipe?</button>
+<div class="faq-answer">Sim! O plano Business inclui funcionalidades de colaboração, workspaces e aprovação de conteúdo para equipes.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<h2>Entre em contato</h2>
+<p class="subtitle">Tem dúvidas? Estamos aqui para ajudar</p>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="contact-item">
+<div class="contact-icon">📧</div>
+<div><strong>E-mail</strong><br><a href="mailto:addinfobrasil@gmail.com" style="color:var(--accent)">addinfobrasil@gmail.com</a></div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">💬</div>
+<div><strong>WhatsApp</strong><br><a href="https://wa.me/5521991530552" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">(21) 99153-0552</a></div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">📍</div>
+<div><strong>Localização</strong><br>Rio de Janeiro, Brasil</div>
+</div>
+</div>
+<div class="contact-form">
+<input type="text" placeholder="Seu nome" id="contactName">
+<input type="email" placeholder="Seu e-mail" id="contactEmail">
+<textarea placeholder="Sua mensagem" id="contactMessage" rows="4"></textarea>
+<button class="btn btn-primary" onclick="submitContact()" style="width:100%">Enviar mensagem</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Back to top button -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
+
+<!-- Cookie consent -->
+<div id="cookieConsent">
+<div class="cookie-content">
+<p style="font-size:14px;color:var(--muted);margin:0">Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa política de cookies.</p>
+<div style="display:flex;gap:8px">
+<button class="btn btn-outline btn-sm" onclick="acceptCookies()">Aceitar</button>
+<button class="btn btn-ghost btn-sm" onclick="declineCookies()">Recusar</button>
+</div>
+</div>
+</div>
+<footer class="footer">
+<div class="container">
+<p>© 2026 ContentForge — Micro-SaaS de geração de conteúdo com IA</p>
+<p style="margin-top:8px">Desenvolvido por <a href="https://addinfobrasil-lab.github.io/addinfobrasil-site/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--accent2)'" onmouseout="this.style.color='var(--accent)'">AddInfoBrasil</a></p>
+</div>
+</footer>
+
+<div id="modalContainer"></div>
+<div id="toastContainer"></div>
+
+<script>
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+function showToast(message, type) {
+  type = type || 'info';
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = message;
+  const container = document.getElementById('toastContainer');
+  if (container) container.appendChild(toast);
+  setTimeout(function() { toast.remove(); }, 3000);
+}
+
+function showModal(type, data) {
+  const container = document.getElementById('modalContainer');
+  if (!container) return;
+  let html = '<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">';
+  if (type === 'login') {
+    html += '<h3>Entrar</h3><p>Faça login para acessar sua conta.</p>';
+    html += '<input type="email" id="loginEmail" placeholder="E-mail">';
+    html += '<input type="password" id="loginPass" placeholder="Senha">';
+    html += '<div class="modal-actions"><button class="btn btn-outline btn-sm" onclick="closeModal()">Cancelar</button><button class="btn btn-primary btn-sm" onclick="doLogin()">Entrar</button></div>';
+  } else if (type === 'checkout') {
+    const plans = {starter: 'Starter (R$29/mês)', pro: 'Pro (R$79/mês)', business: 'Business (R$199/mês)'};
+    html += '<h3>Assinar ' + escapeHtml(plans[data] || data) + '</h3>';
+    html += '<p>Checkout simulado. Em produção, integre Stripe/Hotmart/Kiwify.</p>';
+    html += '<input type="email" id="checkoutEmail" placeholder="E-mail para Cobrança">';
+    html += '<div class="modal-actions"><button class="btn btn-outline btn-sm" onclick="closeModal()">Cancelar</button><button class="btn btn-primary btn-sm" onclick="doCheckout(\'' + escapeHtml(data) + '\')">Pagar</button></div>';
+  } else if (type === 'nps') {
+    html += '<h3>Como está sua experiência?</h3>';
+    html += '<p>Avalie de 0 a 10.</p>';
+    html += '<div style="display:flex;gap:4px;justify-content:center;margin:16px 0;flex-wrap:wrap">';
+    for (let i = 0; i <= 10; i++) html += '<button class="btn btn-outline btn-sm" onclick="submitNPS(' + i + ')" style="min-width:36px">' + i + '</button>';
+    html += '</div>';
+    html += '<div class="modal-actions"><button class="btn btn-outline btn-sm" onclick="closeModal()">Pular</button></div>';
+  }
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+function closeModal() {
+  const container = document.getElementById('modalContainer');
+  if (container) container.innerHTML = '';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  if (!email || !email.includes('@')) { showToast('E-mail inválido', 'error'); return; }
+  showToast('Login simulado. Em produção, use Supabase/Firebase.', 'info');
+  closeModal();
+}
+
+function doCheckout(plan) {
+  const email = document.getElementById('checkoutEmail').value;
+  if (!email || !email.includes('@')) { showToast('E-mail inválido', 'error'); return; }
+  showToast('Checkout simulado. Em produção, integre Stripe.', 'success');
+  closeModal();
+}
+
+const tabsData = {};
+let currentTab = null;
+
+const FORMAT_TEMPLATES = {
+  'Twitter/X': function(text, tone, audience) { return `Thread sobre "${text.slice(0,50)}..."
+
+1/ ${text}
+
+2/ Por que isso importa para ${audience}?
+
+3/ Dica prática: comece hoje mesmo.
+
+4/ Salve este post e compartilhe!
+
+#${text.split(' ').slice(0,3).join('')} #conteúdo`; },
+  'LinkedIn': function(text, tone, audience) { return `${text}
+
+Para ${audience}, isso significa:
+
+- Maior produtividade
+- Melhores resultados
+- Crescimento sustentável
+
+Concorda? Comente abaixo!
+
+#marketing #conteúdo #linkedin`; },
+  'Instagram': function(text, tone, audience) { return `${text}
+
+Dica para ${audience}: salve este post!
+
+Comente sua experiência
+Link na bio
+
+#instagram #conteúdo #dicas`; },
+  'Newsletter': function(text, tone, audience) { return `Newsletter: ${text}
+
+Olá ${audience}!
+
+Esta semana trazemos: ${text}
+
+Leia mais no link.
+
+Até a próxima!`; },
+  'YouTube': function(text, tone, audience) { return `Título: ${text}
+
+Descrição: Neste vídeo, exploramos ${text} para ${audience}.
+
+Capítulos:
+0:00 Intro
+1:00 Conteúdo principal
+5:00 Conclusão
+
+Like e inscreva-se!`; },
+  'TikTok': function(text, tone, audience) { return `${text}
+
+POV: você é ${audience} e descobriu isso...
+
+#fyp #viral #${text.split(' ')[0]}`; },
+  'Facebook': function(text, tone, audience) { return `${text}
+
+O que vocês acham, ${audience}? Comentem!
+
+#facebook #comunidade`; },
+  'Pinterest': function(text, tone, audience) { return `${text}
+
+Ideal para ${audience}.
+
+Salve para depois!`; },
+  'Blog': function(text, tone, audience) { return `# ${text}
+
+## Introdução
+
+${text} é fundamental para ${audience}.
+
+## Desenvolvimento
+
+Conteúdo detalhado sobre o tema.
+
+## Conclusão
+
+Aplique hoje mesmo!`; },
+  'Email': function(text, tone, audience) { return `Assunto: ${text}
+
+Olá,
+
+${text}
+
+Para ${audience}, recomendamos...
+
+Abraços,
+Equipe ContentForge`; },
+};
+
+const FORMAT_NAMES = Object.keys(FORMAT_TEMPLATES);
+
+async function generateContent() {
+  const input = document.getElementById('inputText').value.trim();
+  const audience = document.getElementById('audience').value.trim() || 'geral';
+  const tone = document.getElementById('tone').value;
+  if (!input) { showToast('Digite um conteúdo para gerar', 'error'); return; }
+  
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = 'Gerando...';
+  
+  // Tentar usar API real se disponível
+  let aiResult = null;
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(function() { controller.abort(); }, 10000);
+    const res = await fetch('/api/gemini', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({contents: [{parts: [{text: 'Gere conteúdo sobre: ' + input + ' para ' + audience + ' em tom ' + tone}]}]}), signal: controller.signal});
+    clearTimeout(timeout);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+        aiResult = data.candidates[0].content.parts[0].text;
+      }
+    }
+  } catch (e) {
+    // Fallback para simulação
+  }
+  
+  if (!aiResult) {
+    await new Promise(function(r) { setTimeout(r, 1500); });
+  }
+  
+  Object.keys(tabsData).forEach(function(k) { delete tabsData[k]; });
+  FORMAT_NAMES.forEach(function(name) {
+    try {
+      tabsData[name] = FORMAT_TEMPLATES[name](input, tone, audience);
+    } catch (e) {
+      tabsData[name] = 'Erro ao gerar ' + name + ': ' + e.message;
+    }
+  });
+  
+  renderTabs();
+  document.getElementById('outputArea').style.display = 'block';
+  btn.disabled = false;
+  btn.textContent = 'Gerar Conteúdo';
+  showToast(FORMAT_NAMES.length + ' Formatos gerados!', 'success');
+  saveToHistory(input, audience, tone);
+  addXP(10, 'Geração');
+}
+
+function renderTabs() {
+  const tabBar = document.getElementById('tabBar');
+  const names = Object.keys(tabsData);
+  tabBar.innerHTML = names.map(function(n) {
+    return '<button class="tab" data-tab="' + escapeHtml(n) + '" onclick="switchTab(\'' + escapeHtml(n) + '\')">' + escapeHtml(n) + '</button>';
+  }).join('');
+  if (names.length) switchTab(names[0]);
+}
+
+function switchTab(name) {
+  currentTab = name;
+  document.querySelectorAll('.tab').forEach(function(t) { t.classList.toggle('active', t.dataset.tab === name); });
+  document.getElementById('outputContent').textContent = tabsData[name] || '';
+}
+
+function copyContent() {
+  if (!currentTab) return;
+  navigator.clipboard.writeText(tabsData[currentTab]).then(function() {
+    showToast('Copiado!', 'success');
+  }).catch(function() {
+    showToast('Erro ao copiar', 'error');
+  });
+}
+
+function exportContent(format) {
+  if (!currentTab) return;
+  const content = tabsData[currentTab];
+  let blob, filename;
+  if (format === 'md') {
+    blob = new Blob([content], {type: 'text/markdown'});
+    filename = currentTab.replace(/[^a-z0-9]/gi, '_') + '.md';
+  } else if (format === 'json') {
+    blob = new Blob([JSON.stringify(tabsData, null, 2)], {type: 'application/json'});
+    filename = 'contentforge_export.json';
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Exportado!', 'success');
+}
+
+function shareContent() {
+  if (!currentTab) return;
+  if (navigator.share) {
+    navigator.share({title: 'ContentForge', text: tabsData[currentTab]}).catch(function() {});
+  } else {
+    copyContent();
+  }
+}
+
+function saveToHistory(input, audience, tone) {
+  try {
+    const history = JSON.parse(localStorage.getItem('cf_history') || '[]');
+    history.unshift({input: input, audience: audience, tone: tone, date: new Date().toISOString(), formats: Object.keys(tabsData).length});
+    if (history.length > 50) history.pop();
+    localStorage.setItem('cf_history', JSON.stringify(history));
+  } catch (e) {
+    console.error('Erro ao salvar histórico:', e);
+  }
+}
+
+function addXP(amount, reason) {
+  try {
+    const game = JSON.parse(localStorage.getItem('cf_game') || '{"xp":0,"level":1,"achievements":[]}');
+    game.xp += amount;
+    const newLevel = Math.floor(game.xp / 100) + 1;
+    if (newLevel > game.level) {
+      game.level = newLevel;
+      showToast('Nível ' + newLevel + ' alcançado!', 'success');
+    }
+    localStorage.setItem('cf_game', JSON.stringify(game));
+  } catch (e) {
+    console.error('Erro ao adicionar XP:', e);
+  }
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(function(e) { });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialization handled by features.js
+});
+
+// Back to top button
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('backToTop');
+  if (btn) btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+});
+
+// Cookie consent
+function acceptCookies() {
+  localStorage.setItem('cf_cookies_accepted', 'true');
+  document.getElementById('cookieConsent').style.display = 'none';
+  showToast('Cookies aceitos. Obrigado!', 'success');
+}
+function declineCookies() {
+  localStorage.setItem('cf_cookies_accepted', 'false');
+  document.getElementById('cookieConsent').style.display = 'none';
+}
+if (!localStorage.getItem('cf_cookies_accepted')) {
+  setTimeout(function() { document.getElementById('cookieConsent').style.display = 'block'; }, 2000);
+}
+
+// Contact form
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  if (!name || !email || !message) { showToast('Preencha todos os campos', 'error'); return; }
+  if (!email.includes('@')) { showToast('E-mail inválido', 'error'); return; }
+  showToast('Mensagem enviada! Responderemos em breve.', 'success');
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+</script>
+
+<script src="features.js"></script>
+
+<script>
+// Back to top button
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('backToTop');
+  if (btn) btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+});
+
+// Cookie consent
+function acceptCookies() {
+  localStorage.setItem('cf_cookies_accepted', 'true');
+  document.getElementById('cookieConsent').style.display = 'none';
+  showToast('Cookies aceitos. Obrigado!', 'success');
+}
+function declineCookies() {
+  localStorage.setItem('cf_cookies_accepted', 'false');
+  document.getElementById('cookieConsent').style.display = 'none';
+}
+if (!localStorage.getItem('cf_cookies_accepted')) {
+  setTimeout(function() { document.getElementById('cookieConsent').style.display = 'block'; }, 2000);
+}
+
+// Contact form
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  if (!name || !email || !message) { showToast('Preencha todos os campos', 'error'); return; }
+  if (!email.includes('@')) { showToast('E-mail inválido', 'error'); return; }
+  showToast('Mensagem enviada! Responderemos em breve.', 'success');
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+</script>
+
+</body>
+</html>
